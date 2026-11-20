@@ -261,6 +261,7 @@ $container-aligned-spacing: calc(
 
       @include media-breakpoint-up(md) {
         gap: 1.5rem;
+        justify-content: center;
       }
       @include media-breakpoint-up(lg) {
         gap: 2rem;
