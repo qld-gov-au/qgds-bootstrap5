@@ -32,13 +32,13 @@ function handleKeydown(e) {
 
   if (e.key === "Escape") {
     quickExit(escapeSite);
-      if (e) {
-        // stop escape from cancelling redirect
-        e.preventDefault();
-        // early IEs don't have preventDefault
-        e.returnValue = false;
-      }
-      return false;
+    if (e) {
+      // stop escape from cancelling redirect
+      e.preventDefault();
+      // early IEs don't have preventDefault
+      e.returnValue = false;
+    }
+    return false;
   }
 }
 

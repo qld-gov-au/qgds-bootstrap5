@@ -1,40 +1,34 @@
-<!-- QGDS Component: Loading Quick exit -->
+{{! Quick exit component always uses the dark-alt colour palette. }}
+<div class="qld-quick-exit dark-alt">
+  <div class="container qld-quick-exit-inner">
+    <div class="qld-quick-exit-tips">
 
-<div class="qld-quick-exit"><!-- dark -->
-  <div class="container">
-    <div class="qld-quick-exit-inner container-fluid {{#if hasIconInfo}} has-icon-info{{/if}}{{#if hasTooltip}} has-tooltip{{/if}}">
-      <div class="qg-quick-exit__tips">
-        {{#if hasIconInfo}}
-          <span class="icon-info"></span>
-        {{/if}}
-        <p class="qld-quick-exit-tip-title">{{{exitMessage}}}</p>
-        <a href="{{browseSafelyOnlineURL}}" class="qld-quick-exit-tip-link">
-          <span>{{exitMessageLinkText}}</span>
+      <div class="qld-quick-exit-tip-title">
+        {{#ifAll messageLong messageShort}}
+          <span class="d-md-none">{{{messageShort}}}</span>
+          <span class="d-none d-md-inline">{{{messageLong}}}</span>
+        {{else}}
+          {{{isdefined messageLong messageShort}}}
+        {{/ifAll}}
+      </div>
+
+      {{#if tipsHref}}
+        <a href="{{tipsHref}}" class="qld-quick-exit-tip-link">
+          {{#ifAll tipsLong tipsShort}}
+            <span class="d-md-none">{{{tipsShort}}}</span>
+            <span class="d-none d-md-inline">{{{tipsLong}}}</span>
+          {{else}}
+            {{{isdefined tipsLong tipsShort}}}
+          {{/ifAll}}
         </a>
-      </div>
-      <div class="qld-quick-exit-actions">
-        {{#if hasTooltip}}
-          <ul class="qld-quick-exit-list">
-            <li class="qld-quick-exit-item qld-tooltip-container">
-              <input type="checkbox" id="qld-quick-exit-input" class="qld-quick-exit-input sr-only" />
-              <label for="qld-quick-exit-input" class="qld-quick-exit-label qld-tooltip-parent">
-                <span class="qld-tooltip-prompt">{{qldTooltipPrompt}}</span>
-                <div class="qld-tooltip-wrapper">
-                  <div class="qld-tooltip">
-                    <span class="qld-tooltip-content">{{qldTooltipContent}}</span>
-                  </div>
-                </div>
-              </label>
-            </li>
-            
-            <li class="qld-quick-exit-item">
-              {{/if}}
-                <button class="btn btn-secondary qld-quick-exit-button">{{{quickExitButtonText}}}</button>
-              {{#if hasTooltip}}
-            </li>   
-          </ul>
-        {{/if}}
-      </div>
+      {{/if}}
+
+    </div>
+    <div class="qld-quick-exit-actions">
+      <button
+        class="btn btn-primary qld-quick-exit-button"
+        type="button"
+      >{{isdefined buttonText "Close this site"}}</button>
     </div>
   </div>
 </div>
