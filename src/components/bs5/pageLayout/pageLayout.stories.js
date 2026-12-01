@@ -412,7 +412,7 @@ export const ContentPageQuickExit = {
       abstract:
         "Sed facilisis purus eu convallis ut. Morbi condimentum volutpat feugiat pellentesque.",
       breadcrumbs: breadcrumbsData.default,
-      variantClass: "default",
+      variantClass: "light",
     },
     sidenav: sideNavData,
     quickexit: quickexitData,
