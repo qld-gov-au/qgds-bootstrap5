@@ -878,7 +878,7 @@
       &.show {
         display: flex;
         right: 0;
-        z-index: 10;
+        z-index: 11;
         & > .container {
           animation-name: slideFromRight;
           animation-duration: var(--animation-time);

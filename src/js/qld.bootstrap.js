@@ -45,6 +45,11 @@ window.addEventListener("DOMContentLoaded", () => {
   );
   if (headerSearchButton) {
     headerSearchButton.addEventListener("click", toggleSearch);
+
+    // Close search when overlay is clicked
+    document
+      .getElementById("qld-header-search-overlay")
+      ?.addEventListener("click", () => headerSearchButton.click());
   }
 
   // Get all forms with the class 'site-search'

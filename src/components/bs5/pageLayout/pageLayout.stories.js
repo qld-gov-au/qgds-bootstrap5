@@ -6,25 +6,26 @@ import { ContentPageWithForm } from "./ContentPageWithForm.js";
 import masterbrand_variant from "../header/header.variant.masterBrand.data.json";
 import menu_state from "../navbar/navbar.data.json";
 import globalAlertData from "../globalAlert/globalAlert.data.json";
-import tableData from "../table/table.data.json";
 import footerData from "../footer/footer.data.json";
 import contentFooterData from "../contentFooter/contentFooter.data.json";
-import callToActionData from "../callToAction/callToAction.data.json";
+import accordionData from "../accordion/accordion.data.json";
 import bannerData from "../banner/banner.data.json";
-import cardData from "../card/card.data.json";
-import linkColumnsData from "../linkColumns/linkColumns.data.json";
-import promotionalPanelData from "../promotionalPanel/promotionalPanel.data.json";
-import inpagenavData from "../inpagenav/inpagenav.data.json";
 import breadcrumbsData from "../breadcrumbs/breadcrumbs.data.json";
-import imageData from "../image/image.data.json";
-import videoData from "../video/video.data.json";
-import textboxData from "../textbox/textbox.data.json";
-import textareaData from "../textarea/textarea.data.json";
-import searchData from "../searchInput/searchInput.data.json";
-import selectData from "../select/select.data.json";
 import buttonData from "../button/button.data.json";
 import buttondata from "../button/button.data.json";
-import accordionData from "../accordion/accordion.data.json";
+import callToActionData from "../callToAction/callToAction.data.json";
+import cardData from "../card/card.data.json";
+import imageData from "../image/image.data.json";
+import inpagenavData from "../inpagenav/inpagenav.data.json";
+import linkColumnsData from "../linkColumns/linkColumns.data.json";
+import promotionalPanelData from "../promotionalPanel/promotionalPanel.data.json";
+import quickexitData from "../quickexit/quickexit.data.json";
+import searchData from "../searchInput/searchInput.data.json";
+import selectData from "../select/select.data.json";
+import tableData from "../table/table.data.json";
+import textareaData from "../textarea/textarea.data.json";
+import textboxData from "../textbox/textbox.data.json";
+import videoData from "../video/video.data.json";
 
 import { SearchInput } from "../searchInput/SearchInput.js";
 
@@ -393,5 +394,27 @@ export const ContentPageWithSingleForm = {
         },
       ],
     },
+  },
+};
+
+/**
+ * Content Page with Quick Exit
+ */
+export const ContentPageQuickExit = {
+  render: (args) => {
+    return new ContentPageWithSideNavigation(args).html;
+  },
+  args: {
+    ...SideNavArgs,
+    banner: {
+      ...bannerData,
+      title: "Lorem ipsum dolor sit amet",
+      abstract:
+        "Sed facilisis purus eu convallis ut. Morbi condimentum volutpat feugiat pellentesque.",
+      breadcrumbs: breadcrumbsData.default,
+      variantClass: "light",
+    },
+    sidenav: sideNavData,
+    quickexit: quickexitData,
   },
 };

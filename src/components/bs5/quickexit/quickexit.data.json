@@ -1,10 +1,8 @@
 {
-    "hasIconInfo": true,
-    "hasTooltip": true,
-	"exitMessage": "Select 'Close<span class='very-small-mobile'> this site</span>'<span class='not-mobile'> or press 'ESC' on your keyboard</span> to go to google.com.au.",
-    "exitMessageLinkText": "View more tips to browse safely online.",
-    "quickExitButtonText": "Close<span class='very-small-mobile'> this site</span>",
-    "qldTooltipPrompt": "What is this?",
-    "browseSafelyOnlineURL": "https://www.qld.gov.au/help/tips-to-browse-safely-online",
-    "qldTooltipContent": "To leave this site quickly, click the 'Close this site' button or press 'ESC' on your keyboard. You will be taken to google.com.au."
+  "messageShort": "Select ‘Close this site’ to go to google.com",
+  "messageLong": "Select ‘Close this site’ or press ‘Esc’ on your keyboard to go to google.com",
+  "tipsShort": "View online safety tips.",
+  "tipsLong": "View more tips to browse safely online.",
+  "tipsHref": "https://www.qld.gov.au/help/tips-to-browse-safely-online",
+  "buttonText": "Close this site"
 }
