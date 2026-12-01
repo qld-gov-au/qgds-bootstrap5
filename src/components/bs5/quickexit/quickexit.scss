@@ -23,8 +23,8 @@
   --#{$prefix}link-underline-visited: var(--#{$prefix}link-underline);
 
   // z-index variable for front-end overrides.
-  // Default value matches Bootstrap's sticky z-index (1020)
-  --#{$prefix}quick-exit-z-index: #{$zindex-sticky};
+  // Value 9 to ensure it is less than .navbar.show and mobile header search (z-index: 10)
+  --#{$prefix}quick-exit-z-index: 9;
 
   background: var(--#{$prefix}quick-exit-bg);
   color: var(--#{$prefix}quick-exit-text-colour);

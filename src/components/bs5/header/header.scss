@@ -18,6 +18,17 @@
 .qld-header {
   font-size: 1rem;
 
+  // While mobile search is open, lift the whole header above the page so the overlay can dim everything outside it.
+  &:has(.qld-header-site-search.is-open) {
+    position: relative;
+    z-index: 10;
+
+    @include media-breakpoint-up(lg) {
+      position: static;
+      z-index: unset;
+    }
+  }
+
   @include media-breakpoint-up(sm) {
     font-size: 1.25rem;
   }
@@ -433,7 +444,7 @@
 
   &-site-search {
     display: none;
-    z-index: 1;
+    z-index: 10; // Same as .navbar.show on mobile
     position: absolute;
     left: 0;
     right: 0;
@@ -451,5 +462,43 @@
       padding: 0;
       background-color: transparent;
     }
+  }
+
+  // Mobile only. Negative z-index keeps it behind the header's own content but above the rest of the page.
+  &-search-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--#{$prefix}color-default-color-dark-background-alt-shade);
+    opacity: 0.9;
+
+    .qld-header:has(.qld-header-site-search.is-open) > & {
+      display: block;
+    }
+
+    @include media-breakpoint-up(lg) {
+      display: none !important;
+    }
+  }
+}
+
+// Prevent page scrolling behind the overlay when mobile search is open.
+body:has(.qld-header-site-search.is-open) {
+  overflow: hidden;
+
+  @include media-breakpoint-up(lg) {
+    overflow: unset;
+  }
+}
+
+// Keep global alerts above the header (z-index 10) so the search overlay doesn't dim them.
+body:has(.qld-header-site-search.is-open) .global-alert-include {
+  position: relative;
+  z-index: 11;
+
+  @include media-breakpoint-up(lg) {
+    position: static;
+    z-index: unset;
   }
 }
