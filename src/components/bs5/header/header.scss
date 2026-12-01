@@ -18,17 +18,6 @@
 .qld-header {
   font-size: 1rem;
 
-  // While mobile search is open, lift the whole header above the page so the overlay can dim everything outside it.
-  &:has(.qld-header-site-search.is-open) {
-    position: relative;
-    z-index: 10;
-
-    @include media-breakpoint-up(lg) {
-      position: static;
-      z-index: unset;
-    }
-  }
-
   @include media-breakpoint-up(sm) {
     font-size: 1.25rem;
   }
@@ -483,22 +472,31 @@
   }
 }
 
+// Keep the header above the quick exit component (z-index 9).
+// This allows header's content, such as search overlay and pre-header dropdown
+// to appear above Quick Exit component.
+body:has(.qld-quick-exit) .qld-header {
+  position: relative;
+  z-index: 10;
+}
+
+// Keep global alerts above the header (z-index 10)
+// so the header search overlay doesn't hide them.
+body:has(.qld-header-site-search.is-open) .global-alert-include {
+  position: relative;
+  z-index: 11;
+
+  @include media-breakpoint-up(lg) {
+    position: revert;
+    z-index: revert;
+  }
+}
+
 // Prevent page scrolling behind the overlay when mobile search is open.
 body:has(.qld-header-site-search.is-open) {
   overflow: hidden;
 
   @include media-breakpoint-up(lg) {
     overflow: unset;
-  }
-}
-
-// Keep global alerts above the header (z-index 10) so the search overlay doesn't dim them.
-body:has(.qld-header-site-search.is-open) .global-alert-include {
-  position: relative;
-  z-index: 11;
-
-  @include media-breakpoint-up(lg) {
-    position: static;
-    z-index: unset;
   }
 }
