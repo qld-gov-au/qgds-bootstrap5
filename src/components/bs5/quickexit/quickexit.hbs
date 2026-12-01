@@ -5,20 +5,20 @@
 
       <div class="qld-quick-exit-tip-title">
         {{#ifAll messageLong messageShort}}
-          <span class="d-md-none">{{{messageShort}}}</span>
-          <span class="d-none d-md-inline">{{{messageLong}}}</span>
+          <span class="d-md-none">{{messageShort}}</span>
+          <span class="d-none d-md-inline">{{messageLong}}</span>
         {{else}}
-          {{{isdefined messageLong messageShort}}}
+          {{isdefined messageLong messageShort}}
         {{/ifAll}}
       </div>
 
       {{#if tipsHref}}
         <a href="{{tipsHref}}" class="qld-quick-exit-tip-link">
           {{#ifAll tipsLong tipsShort}}
-            <span class="d-md-none">{{{tipsShort}}}</span>
-            <span class="d-none d-md-inline">{{{tipsLong}}}</span>
+            <span class="d-md-none">{{tipsShort}}</span>
+            <span class="d-none d-md-inline">{{tipsLong}}</span>
           {{else}}
-            {{{isdefined tipsLong tipsShort}}}
+            {{isdefined tipsLong tipsShort}}
           {{/ifAll}}
         </a>
       {{/if}}
