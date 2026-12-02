@@ -1,6 +1,6 @@
 # Upgrade guide
 
-## [Unreleased]
+## [2.5.0]
 
 ### Quick Exit updates
 
