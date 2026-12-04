@@ -5,7 +5,7 @@
  */
 
 import base from "./promotionalPanel.stories.js";
-import defaultdata from "./promotionalPanel.data.json";
+import defaultdata from "../promotionalPanel.data.json";
 
 export default {
   ...base,

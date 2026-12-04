@@ -159,3 +159,106 @@ Example:
 The Header hbs template previously required a prerendered Search input HTML string as `searchInput` parameter. This has been removed in favor of a `searchInputData` so the Header can be responsible for all rendering. `searchInputData` is a full configuration object for the searchInput component. Also removed from Header API:
 
 - `assets` - configure `searchInputData` instead.
+
+### Promotional Panel updates
+
+The Promotional Panel has been reworked to fix layout defects and align with the UI Kit.
+There are no breaking changes if the provided Handlebars template is being used and no custom CSS overrides (shim).
+If custom CSS overrides are used on the page, please follow the guide below for updating your implementation:
+
+#### Update summary
+
+No breaking changes on the markup and API changes. Breaking changes may apply on custom CSS overrides (shim).
+
+#### Changes and Custom CSS override migration notes
+
+- The Bootstrap `.row` wrapper is replaced by `.promo-panel-container`. Remove any `.row`-based overrides.
+
+- `variantClass` (default, light, alt, dark, dark-alt) and `contentAlignment` (content-left, content-right) are now applied as classes on the root `<section class="qld-promo-panel">`. Previously they were on the inner `.row` and `.content-panel`.
+  Update any custom CSS that targets variantClass or contentAlignment classes.
+  For example:
+  - Update `.qld-promo-panel .row.content-left` to `.qld-promo-panel.content-left`.
+  - Update `.qld-promo-panel .content-panel.dark` to `.qld-promo-panel.dark`.
+
+- The `.promo-panel-image` class has been removed.
+  - For `contained`, `indent-text` and `indent-img` the `<img>` inside `.image-panel` is now a plain `<img>` (no class). Apply your custom style with `.qld-promo-panel .image-panel img` instead.
+  - For the `promo (full-image)` type, the empty DIV `<div class="promo-panel-image">` inside `.image-panel` has been removed. No custom style should be applied here.
+
+- The Heading tag on the title is now configurable (see `headingTag` on `API changes` section below) and now has `.promo-title` class. Update any custom CSS using `.content-panel h2` to `.content-panel .promo-title`.
+
+- The icon background colour is now driven by `--icon-body-bg-color`, previously `--icon-bg-colour`.
+  `--icon-colour` property has been removed due to icon's colour is based on the variant used on the component.
+
+- The component's content now aligns with Bootstrap's `.container` content alignment.
+  Below `xxl` breakpoints, the component is full-bleed to the edge.
+  At `xxl` breakpoint and above, the component has a maximum width of 100rem and rounded corners.
+  With this updated version, you may find that previous custom CSS overrides for the content alignment are no longer required.
+
+- Bootstrap negative margin utility classes have been added.
+  This helps achieve the 'overlaying next section' effect when using this component on a page template.
+
+  Use the following Bootstrap utility classes on the next element rendered after the component:
+  - `py-64 mt-n64` on the parent div / section
+  - `pt-64` on the inner div
+
+  For example:
+
+  ```html
+  <!-- Promotional Panel -->
+  <section class="qld-promo-panel">...</section>
+
+  <!-- Next section after Promotional panel -->
+  <section class="py-64 mt-n64">
+    <div class="container pt-64"></div>
+  </section>
+  ```
+
+- The component styles have been refactored to use mobile-first approach.
+  Update any custom CSS overrides that use media queries, to follow mobile-first approach:
+  - base style applies to mobile (no media query)
+  - use `min-width` on media query instead of `max-width` to progressively override styles on larger screens
+
+#### API changes
+
+- `headingTag` (new) - heading element used for the title: `h2` (default), `h3`, `h4`, `h5` or `h6`. Choose the level that fits the page's heading hierarchy.
+- `variantClass` now also accepts `default`, as well as existing values: `light`, `alt`, `dark`, `dark-alt`.
+- A new `default` variant colour palette is available, and it is the default value when `variantClass` is not set.
+- `type` defaults to `contained` when not set.
+- `contentAlignment` defaults to `content-left` when not set.
+  There are no breaking changes from the API update.
+
+#### Markup changes
+
+##### Before:
+
+```html
+<section class="qld-promo-panel indent indent-img">
+  <div class="row light content-left">
+    <div class="image-panel">
+      <img class="promo-panel-image" />
+    </div>
+    <div class="content-panel light">
+      <div class="main">
+        <h2>Title</h2>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+##### After:
+
+```html
+<section class="qld-promo-panel light indent-img indent content-left">
+  <div class="promo-panel-container">
+    <div class="image-panel">
+      <img />
+    </div>
+    <div class="content-panel">
+      <div class="main">
+        <h2 class="promo-title">Title</h2>
+      </div>
+    </div>
+  </div>
+</section>
+```

@@ -1,0 +1,93 @@
+import {
+  Meta,
+  Title,
+  Canvas,
+  Source,
+  ArgTypes,
+  Description,
+  Markdown,
+} from "@storybook/addon-docs/blocks";
+
+import {
+  ComponentMeta,
+  CodeReferencesInstructions,
+  DesignResources,
+  Notes,
+} from "../../../../../.storybook/customMDXComponents.jsx";
+
+import * as Stories from "./promotionalPanel.stories.js";
+import * as TypesStories from "./promotionalPanel.types.stories.js";
+import * as LayoutStories from "../../pageLayout/pageLayout.stories.js";
+ 
+<Meta of={Stories} name="Overview"/>
+
+<div
+  style={{
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    gap: "1rem",
+    marginBottom: "2rem",
+  }}
+>
+
+<Title />
+
+</div>
+
+<div>
+  <ComponentMeta of={Stories} />
+</div>
+
+## Types
+
+These are the types of promo panels in our design system:
+
+1. Promo (full image)
+2. Contained image panel
+3. Indented text panel (larger image)
+4. Indented image panel (larger text container)
+
+All types support placing the content on the left or right.
+
+### Promo (full image panel)
+
+<Description of={TypesStories.PromoLeft} />
+<Canvas of={TypesStories.PromoLeft} />
+
+### Contained (Contained image)
+
+<Description of={TypesStories.ContainedLeft} />
+<Canvas of={TypesStories.ContainedLeft} />
+
+### Indent Text (larger image)
+
+<Description of={TypesStories.IndentTextLeft} />
+<Canvas of={TypesStories.IndentTextLeft} />
+
+### Indent Image (larger text container)
+
+<Description of={TypesStories.IndentImageLeft} />
+<Canvas of={TypesStories.IndentImageLeft} />
+
+## Layout Examples
+
+The promo panel is for feature content and creates a visual break on the page.
+The design has a unique way of contrasting with other content sections so that the content stands out from other elements in the layout.
+The slight overlap and background shadows help to convey the feeling that the content floats above other elements.
+
+To achieve the overlap effect (where the promo panel appears to float above the next rendered content), you can use Bootstrap utility classes `py-64 mt-n64` on the parent div and `pt-64` on the inner div.
+
+```html
+<!-- Promotional Panel -->
+<section class="qld-promo-panel">...</section>
+
+<!-- Next section after Promotional panel -->
+<section class="py-64 mt-n64">
+  <div class="container pt-64"></div>
+</section>
+```
+
+### Example Layout
+
+<Canvas of={LayoutStories.Home} />

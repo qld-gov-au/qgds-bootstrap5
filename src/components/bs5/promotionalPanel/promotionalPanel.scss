@@ -14,13 +14,14 @@ $promo-panel-radius: 2rem;
 $promo-panel-radius-xxl: 3rem;
 
 /**
- * To align with the content inside Bootstrap .container (padding-inline + auto margin-inline)
- * This variable is currently used on LG - XL breakpoints.
- * Used by either 'content-panel' or 'promo-panel-container', depending on the type of PromoPanel.
+ * To align with Bootstrap .container content edge (padding-inline + auto margin-inline)
+ * Used on LG - XL breakpoints. XXL has its own spacing.
+ * By either 'content-panel' on indent types 
+ *  or 'promo-panel-container' on contained and promo types.
  */
 $container-aligned-spacing: calc(
   var(--#{$prefix}container-padding-x) +
-    max(0px, (100vw - var(--#{$prefix}container-max-width)) / 2)
+    max(0px, (100cqw - var(--#{$prefix}container-max-width)) / 2)
 );
 
 .qld-promo-panel {
@@ -30,6 +31,7 @@ $container-aligned-spacing: calc(
   margin-inline: auto;
   border-radius: 0;
   position: relative; // To allow next section with negative margin to overlap correctly
+  container-type: inline-size; // To make 100cqw resolve against this panel width.
 
   --#{$prefix}promo-panel-indent-offset: 0;
 

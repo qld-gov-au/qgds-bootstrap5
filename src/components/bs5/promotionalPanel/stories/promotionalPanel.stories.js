@@ -4,9 +4,9 @@
  * @module promotionalPanel.stories
  */
 
-import { PromotionalPanel } from "./promotionalPanel.js";
-import defaultdata from "./promotionalPanel.data.json";
-import metadata from "./metadata.json";
+import { PromotionalPanel } from "../promotionalPanel.js";
+import defaultdata from "../promotionalPanel.data.json";
+import metadata from "../metadata.json";
 
 export default {
   tags: ["autodocs"],
