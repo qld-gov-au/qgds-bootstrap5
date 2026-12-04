@@ -321,7 +321,6 @@ $form-check-inline-margin-end: 1rem;
       left: 0;
       box-sizing: border-box;
       background-repeat: no-repeat;
-      z-index: 9;
       border: $form-check-input-border;
       width: 2rem;
       height: 2rem;
@@ -333,7 +332,6 @@ $form-check-inline-margin-end: 1rem;
     }
 
     &::after {
-      z-index: 101;
       background-color: transparent;
     }
   }
