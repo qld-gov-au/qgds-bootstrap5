@@ -3,15 +3,15 @@ name: Version Increment
 
 on:
   schedule:
-    - cron: '23 1 * * MON' # Runs at 01:23 UTC on Monday
+    - cron: "23 1 * * MON" # Runs at 01:23 UTC on Monday
   workflow_dispatch:
     inputs:
       force:
         description: Force Update
-        default: '0'
+        default: "0"
       dry:
         description: Dry Run
-        default: '1'
+        default: "1"
       bump:
         type: choice
         description: Bump Version
@@ -26,7 +26,6 @@ jobs:
     env:
       HAVE_GIT_DEPLOY_KEY: ${{ secrets.DEPLOY_KEY != '' }}
     steps:
-
       - uses: actions/checkout@v7
         with:
           ssh-key: ${{ secrets.DEPLOY_KEY }}
@@ -52,10 +51,9 @@ jobs:
         continue-on-error: true
         run: npm list
 
-
       - uses: actions/setup-node@v7 #setup registry to github package repo
         with:
-          node-version: 22
+          node-version: 24
 
       - name: npm ci (don't run prepare)
         run: npm ci --ignore-scripts

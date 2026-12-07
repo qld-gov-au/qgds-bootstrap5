@@ -1,12 +1,12 @@
 name: Update Storybook package.json items
 on:
   #schedule:
-    # * is a special character in YAMLso you have to quote this string
-    #- cron:  '0 1 * * *'
+  # * is a special character in YAMLso you have to quote this string
+  #- cron:  '0 1 * * *'
   workflow_dispatch:
     inputs:
       description:
-        description: 'Manual run of update Libs'
+        description: "Manual run of update Libs"
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: write #Work with the contents of the repository. For example, contents: read permits an action to list the commits, and contents: write allows the action to create a release.
@@ -51,8 +51,8 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 22
-          cache: 'npm'
+          node-version: 24
+          cache: "npm"
 
       - name: Install
         run: | # Install packages
@@ -70,30 +70,30 @@ jobs:
 
       - name: What changed
         run: |
-         export outdated="`npm outdated --parsable `"
+          export outdated="`npm outdated --parsable `"
 
-         echo '### Outdated' >> $GITHUB_STEP_SUMMARY
-         echo "$outdated" >> $GITHUB_STEP_SUMMARY
-         echo '' >> $GITHUB_STEP_SUMMARY
+          echo '### Outdated' >> $GITHUB_STEP_SUMMARY
+          echo "$outdated" >> $GITHUB_STEP_SUMMARY
+          echo '' >> $GITHUB_STEP_SUMMARY
 
 
-         echo 'OUTDATED_LIST<<EOF' >> $GITHUB_OUTPUT
-         echo "$outdated" >> $GITHUB_OUTPUT
-         echo 'EOF' >> $GITHUB_OUTPUT
+          echo 'OUTDATED_LIST<<EOF' >> $GITHUB_OUTPUT
+          echo "$outdated" >> $GITHUB_OUTPUT
+          echo 'EOF' >> $GITHUB_OUTPUT
 
-         echo "OUTDATED_VERSION<<EOF" >> $GITHUB_OUTPUT
-         npm outdated --parsable|grep ^storybook|awk '{ print $4 }' >> $GITHUB_OUTPUT
-         echo 'EOF' >> $GITHUB_OUTPUT
-         echo $outdated|grep ^storybook|awk '{ print $4 }'
+          echo "OUTDATED_VERSION<<EOF" >> $GITHUB_OUTPUT
+          npm outdated --parsable|grep ^storybook|awk '{ print $4 }' >> $GITHUB_OUTPUT
+          echo 'EOF' >> $GITHUB_OUTPUT
+          echo $outdated|grep ^storybook|awk '{ print $4 }'
         id: what-changed-data
 
       - name: Update package.json ${{ steps.what-changed-data.outputs.OUTDATED_VERSION }}
         run: | # Update storybook
           npx storybook@latest upgrade  -y
       - name: Install latest
-        run: | # Install packages https://github.com/actions/setup-node/blob/main/docs/advanced-usage.md#use-private-packages
+        run:
+          | # Install packages https://github.com/actions/setup-node/blob/main/docs/advanced-usage.md#use-private-packages
           npm ci --no-audit --ignore-scripts
-
 
       # `npm rebuild` will run all those post-install scripts for us.
       - name: rebuild and prepare

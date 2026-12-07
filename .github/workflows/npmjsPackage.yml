@@ -5,7 +5,7 @@ name: Publish NPM  Package
 
 on:
   push:
-  #On versioned releases
+    #On versioned releases
     tags:
       - v*.*.*
   # Allows you to run this workflow manually from the Actions tab
@@ -25,7 +25,7 @@ jobs:
       contents: read
     strategy:
       matrix:
-        node: [ '22' ]
+        node: ["22"]
     name: Lint, Test, Build and Deploy on Node ${{ matrix.node }}
     steps:
       - uses: actions/checkout@v7
@@ -53,8 +53,8 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
-          cache: 'npm'
-          registry-url: 'https://registry.npmjs.org'
+          cache: "npm"
+          registry-url: "https://registry.npmjs.org"
 
       - name: Install #run on lint step (Which is cached)
         run: | # Install packages per package-lock.json only
@@ -111,58 +111,57 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org/
-          cache: 'npm'
-          scope: '@qld-gov-au'
+          cache: "npm"
+          scope: "@qld-gov-au"
 
       - name: Update npm
         run: |
           echo "installing via incremental upgrade to use latest npm in node 22 (not required in node 24+)"
           npm install -g npm@~11.10.0
           npm install -g npm@latest
-          
+
       - run: npm ci
 
       - name: Build 🔧
         run: | # build the files
           npm run build
 
-#      - name: "Update package scope, export package name"
-#        id: package_details
-#        run: |
-#          echo "replacing npm scope to repo owner GITHUB_REPOSITORY_OWNER = $GITHUB_REPOSITORY_OWNER"
-#          temp_file=$(mktemp)
-#          package=${GITHUB_REPOSITORY_OWNER,,}
-#          awk -v scope="$package" '{
-#                if ($0 ~ /"name": "@[a-zA-Z0-9_-]+\//) {
-#                    sub(/@[a-zA-Z0-9_-]+\//, "@" scope "/")
-#              }
-#                print
-#            }'  package.json > "$temp_file" && mv "$temp_file" package.json
-#          echo "package.json updated"
-#          cat package.json
-#          echo "package=`npm pkg get name`" >> $GITHUB_STATE
-#
-#      - uses: tobysmith568/npm-publish-latest-tag@v1
-#        id: latest_tag
-#        with:
-#          package-json: ./package.json
+      #      - name: "Update package scope, export package name"
+      #        id: package_details
+      #        run: |
+      #          echo "replacing npm scope to repo owner GITHUB_REPOSITORY_OWNER = $GITHUB_REPOSITORY_OWNER"
+      #          temp_file=$(mktemp)
+      #          package=${GITHUB_REPOSITORY_OWNER,,}
+      #          awk -v scope="$package" '{
+      #                if ($0 ~ /"name": "@[a-zA-Z0-9_-]+\//) {
+      #                    sub(/@[a-zA-Z0-9_-]+\//, "@" scope "/")
+      #              }
+      #                print
+      #            }'  package.json > "$temp_file" && mv "$temp_file" package.json
+      #          echo "package.json updated"
+      #          cat package.json
+      #          echo "package=`npm pkg get name`" >> $GITHUB_STATE
+      #
+      #      - uses: tobysmith568/npm-publish-latest-tag@v1
+      #        id: latest_tag
+      #        with:
+      #          package-json: ./package.json
 
       - name: Publish
         if: ${{ env.DO_DEPLOYMENT == 'true' }}
         run: |
-            npm publish --provenance --access=public
+          npm publish --provenance --access=public
 
       - name: NPM Publish - Is Skipped
         if: ${{ env.HAVE_DEPLOY_KEY != 'true' }}
         run: |
-            echo "## This is a fork" >> $GITHUB_STEP_SUMMARY
-            echo "If you wish to publish to npmjs.org. Please change package prefix name and update this file to new repo location."  >> $GITHUB_STEP_SUMMARY
+          echo "## This is a fork" >> $GITHUB_STEP_SUMMARY
+          echo "If you wish to publish to npmjs.org. Please change package prefix name and update this file to new repo location."  >> $GITHUB_STEP_SUMMARY
 
       - name: Publish - Skipped
         if: ${{ env.DO_DEPLOYMENT != 'true' }}
         run: |
           echo "### Publish skipped" >> $GITHUB_STEP_SUMMARY
           echo "DO_DEPLOYMENT: github.event_name: ${{ github.event_name != 'workflow_dispatch'}} || github.event.inputs.force: ${{ github.event.inputs.force == 'Yes' }}"  >> $GITHUB_STEP_SUMMARY
-
