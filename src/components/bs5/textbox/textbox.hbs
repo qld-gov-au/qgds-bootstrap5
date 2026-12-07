@@ -12,17 +12,17 @@
 <span class="qld-hint-text" id="{{id}}-hint">{{hint-text}}</span>
 {{/if}}
 
-{{#contains "qld-input-success" customClass}}{{! legacy support for feedback classes `qld-input-success`}}
+{{#contains "qld-input-success" customClass}}{{! legacy support for feedback classes qld-input-success}}
 <span class="qld-input-success">{{successMessageText}}</span>
 {{else}}
-{{#if successMessageText}}{{! updated bootstrap style classes - `valid-feedback`}}
+{{#if successMessageText}}{{! updated bootstrap style classes - valid-feedback}}
 <div class="valid-feedback">{{successMessageText}}</div>
 {{/if}}{{/contains}}
 
-{{#contains "qld-input-error" customClass}}{{! legacy support for feedback classes `qld-input-error`}}
+{{#contains "qld-input-error" customClass}}{{! legacy support for feedback classes qld-input-error}}
 <span class="qld-input-error">{{errorMessageText}}</span>
 {{else}}
-{{#if errorMessageText}}{{! updated bootstrap style classes - `invalid-feedback`}}
+{{#if errorMessageText}}{{! updated bootstrap style classes - invalid-feedback}}
 <div class="invalid-feedback">{{errorMessageText}}</div>
 {{/if}}{{/contains}}
 
