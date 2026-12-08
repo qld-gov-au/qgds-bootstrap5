@@ -12,8 +12,8 @@
 
     <properties>
         <frontend-maven-plugin.version>1.15.0</frontend-maven-plugin.version>
-        <node.version>v22.19.0</node.version>
-        <npm.version>10.9.3</npm.version>
+        <node.version>v24.21.0</node.version>
+        <npm.version>11.21.3</npm.version>
     </properties>
 
     <build>
@@ -99,7 +99,7 @@
                         </goals>
                         <phase>test</phase>
                         <configuration>
-                            <arguments>run test</arguments>
+                            <arguments>run test:run</arguments>
                         </configuration>
                     </execution>
                     <execution>
