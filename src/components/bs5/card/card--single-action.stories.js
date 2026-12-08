@@ -14,6 +14,7 @@ export default {
       ${new Card({ ...args, arrow: true, description: "" }).html}
       ${new Card({ ...args, footer: "Footer content" }).html}
       ${new Card({ ...args, iconClasses: "qld-icon-design", iconPosition: "icon-top" }).html}
+      ${new Card({ ...args, image: "./assets/img/image-placeholder.png", imageAlt: "", title: "Decorative image" }).html}
       ${new Card({ ...args, image: "./assets/img/image-placeholder.png", imageAlt: "A grey placeholder image with an icon in the centre." }).html}
       ${new Card({ ...args, image: "./assets/img/image-placeholder.png", imageAlt: "A grey placeholder image with an icon in the centre.", video: true, videoDuration: "3:00" }).html}
       ${new Card({ ...args, image: "./assets/img/image-placeholder.png", imageAlt: "A grey placeholder image with an icon in the centre.", date: "26 April 2024" }).html}

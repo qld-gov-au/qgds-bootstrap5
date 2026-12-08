@@ -5,7 +5,8 @@
         {{#if image}}
         <div class="card-img ratio ratio-16x9">
             <div class="{{#if feature}}card-img-{{featureImagePosition}}{{else}}card-img-top{{/if}}"
-            style="--card-image:url({{image}})" alt="{{imageAlt}}"></div>
+            style="--card-image:url({{image}})" {{#if imageAlt}}role="img" aria-label="{{imageAlt}}"{{else}}aria-hidden="true"{{/if}}>
+            </div>
             {{#if video}}
             <div class="video-overlay">
                 <div class="video-nav">
