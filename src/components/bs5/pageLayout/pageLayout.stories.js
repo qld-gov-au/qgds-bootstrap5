@@ -469,6 +469,14 @@ export const ContentPageQuickExit = {
   },
   args: {
     ...SideNavArgs,
+    header: {
+      ...SideNavArgs.header,
+      searchInputData: {
+        ...SideNavArgs.header.searchInputData,
+        initialSuggestions: null,
+        dynamicSuggestions: null,
+      },
+    },
     banner: {
       ...bannerData,
       title: "Lorem ipsum dolor sit amet",
