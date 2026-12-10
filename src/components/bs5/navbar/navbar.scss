@@ -376,8 +376,8 @@
 
       .alt {
         --vert-background-color: var(--#{$prefix}default-background);
-        --background-color: var(--#{$prefix}sapphire-blue);
-        --background-color-hover: var(--#{$prefix}sapphire-blue);
+        --background-color: var(--#{$prefix}dark-background);
+        --background-color-hover: var(--#{$prefix}dark-background);
         --dropdown-show-bg: var(--#{$prefix}dark-background-shade);
         --link-border-color: var(--#{$prefix}light-accent);
         --link-border-color-hover: var(--#{$prefix}dark-action-primary-hover);
