@@ -1,9 +1,15 @@
 @use "../../../css/mixins" as m;
 
 .qld-skip-links {
-  // The colours come from the palette class (.default, .dark, .dark-alt)
+  // Override border color for 'default' palette
+  &.default {
+    --qld-border-color: var(--#{$prefix}neutral-lighter);
+  }
+
+  // Styles when the <a> element receives focus
   &:focus-within {
     padding-block: 1.25rem;
+    border-bottom: 1px solid var(--#{$prefix}border-color);
   }
 
   // .container keeps link items aligned with page's content

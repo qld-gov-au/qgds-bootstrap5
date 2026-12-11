@@ -455,13 +455,12 @@
     "scope": "Core",
     "group": "Components",
     "status": "Published",
-    "description": "",
     "refs": {
       "uikit": "https://www.figma.com/design/qKsxl3ogIlBp7dafgxXuCA/QGDS-UI-kit?node-id=23269-286312&p=f&t=1PNeXYXdepnDeW4g-0",
-      "website": ""
+      "website": "https://www.designsystem.qld.gov.au/components/promotional-panel"
     },
-    "storyTitle": "3. Components/Promotional Panel",
-    "storyPath": "/docs/3-components-promotional-panel"
+    "storyTitle": null,
+    "storyPath": null
   },
   {
     "id": "",
@@ -490,8 +489,7 @@
     "status": "Published",
     "description": "",
     "refs": {
-      "uikit": "https://www.figma.com/design/qKsxl3ogIlBp7dafgxXuCA/QGDS-UI-kit?node-id=11056-321318&p=f&t=1PNeXYXdepnDeW4g-0",
-      "website": "https://www.designsystem.qld.gov.au/components/radio-buttons"
+      "uikit": "https://www.figma.com/design/qKsxl3ogIlBp7dafgxXuCA/QGDS-UI-kit?node-id=11056-321318&p=f&t=1PNeXYXdepnDeW4g-0"
     },
     "storyTitle": "3. Components/Quickexit",
     "storyPath": "/docs/3-components-quickexit"
