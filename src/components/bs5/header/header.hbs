@@ -1,137 +1,116 @@
-<header class="qld-header
-  {{#if isSubBrand}}is-sub-brand{{/if}} 
-  {{#if isCoBrand}}is-co-brand{{/if}} 
-  {{#if isEndorsedBrand}}is-endorsed-brand{{/if}} 
-  {{#if isStandAloneBrand}}is-stand-alone-brand{{/if}}
-  ">
+<header class="qld-header">
   
-    <div class="qld-header-pre-header {{#ifCond preHeader.palette "===" "dark"}}dark{{else}}{{#ifCond
-        preHeader.palette "===" "default" }}default{{else}}{{#ifCond preHeader.palette "===" "dark-alt"
-        }}dark-alt{{else}}default{{/ifCond}}{{/ifCond}}{{/ifCond}}">
+    <div class="top-row qld-palette-{{isdefined palette.topRow "bold"}}">
         <div class="container">
             <div class="d-flex justify-content-between">
-                <!-- Logo in PRE header -->
-                <a class="qld-header-link align-self-center"
-                    href="{{#if preHeader.globalLink.url}}{{preHeader.globalLink.url}}{{else}}https://qld.gov.au{{/if}}"
-                    aria-label="{{#if preHeader.globalLink.text}}{{preHeader.globalLink.text}}{{else}}Queensland Government{{/if}}">
-                    <span class="d-none d-lg-inline">{{preHeader.globalLink.text}}</span>
-                    {{#if hasDeliveringForQLDLogo}}
-                    {{>logo logo="coa-delivering-for-qld" className="qld-header-logo is-delivering-for-qld" fill="currentColor"}}
+                
+                <!-- Logo in Top Row (with masterbrand fallback) -->
+                <a class="header-logo align-self-center me-auto" href="{{isdefined brand.primaryLogo.href "https://qld.gov.au"}}">       
+                    {{#if brand.primaryLogo.src}}
+                    <img src="{{brand.primaryLogo.src}}" class="header-logo-img" alt="{{brand.primaryLogo.ariaLabel}}" />
                     {{else}}
-                    {{>logo className="qld-header-logo" fill="currentColor"}}
+                    {{>logo logo=brand.primaryLogo.variant fill="currentColor" ariaLabel=brand.primaryLogo.ariaLabel }}
                     {{/if}}
                 </a>
 
-                {{#if preHeader.actions}}
-                <div class="d-none d-lg-flex align-items-center">
-                    {{#each preHeader.actions}}
-                    {{#if dropdown}}
-                    <div class="dropdown">
+                {{#if actions}}
+                <div class="d-flex gap-16 align-items-center me-md-24">
+                    {{#each actions}}
+                    {{#ifCond type "===" "dropdown"}}
+                    <div class="dropdown d-none d-md-flex">
                         <a id="dropdown{{id}}" role="button" data-bs-toggle="dropdown" aria-expanded="false"
                             class="qld-header-link dropdown-toggle" href="#">
-                            {{{text}}}
+                            {{{label}}}
                         </a>
 
-                        {{#ifCond dropdown.type "===" "list"}}
+                        {{#if items }}
                         <ul class="dropdown-menu dropdown-menu-end">
 
-                            {{#each dropdown.items}}
+                            {{#each items}}
                             <li>
-                                <a class="qld-header-link dropdown-item " href="{{url}}" {{#if
-                                    target}}target="{{target}}" {{/if}}>
-                                    {{text}}
+                                <a class="dropdown-item " href="{{url}}" {{#if target}}target="{{target}}" {{/if}}>
+                                    {{label}}
                                 </a>
                             </li>
                             {{/each}}
 
-                            {{#if dropdown.viewMore}}
+                            {{#if viewMore}}
                             <li>
-                                <a href="{{dropdown.viewMore.url}}" {{#if
-                                    dropdown.viewMore.target}}target="{{dropdown.viewMore.target}}" {{/if}}
-                                    class="qld-header-link dropdown-item border-bottom-0">
-                                    {{dropdown.viewMore.text}}
+                                <a href="{{viewMore.href}}" {{#if viewMore.target}}target="{{viewMore.target}}" {{/if}}
+                                    class="dropdown-item border-bottom-0">
+                                    {{viewMore.label}}
                                 </a>
                             </li>
                             {{/if}}
 
                         </ul>
-                        {{/ifCond}}
+                        {{/if}}
 
-                        {{#ifCond dropdown.type "in" "html, form"}}
+                        {{#if htmlContent }}
                         <div class="dropdown-menu dropdown-menu-end">
-                            {{{dropdown.HTMLContent}}}
+                            {{{htmlContent }}}
                         </div>
-                        {{/ifCond}}
+                        {{/if}}
 
                     </div>
-                    {{else}}
+                    {{/ifCond}}
 
-                    <a class="qld-header-link ms-16" href="{{url}}">
+                    {{#ifCond type "===" "link"}}
+                    <a class="qld-header-link" href="{{href}}">
                         {{#if icon}}
                         <span class="qld-icon qld-icon-{{icon}} qld-icon-sm qld-header-link-icon"
                             aria-hidden="true"></span>
-                        {{/if}}{{{text}}}
+                        {{/if}}
+                        <span class="d-none d-md-flex">{{label}}</span>
                     </a>
-                    {{/if}}
+                    {{/ifCond}}
                     {{/each}}
                 </div>
                 {{/if}}
 
-                <div class="qld-header-mobile-controls">
+                <div class="qld-header-mobile-controls align-self-center">
                     {{#if searchInputData}}
-                    <button id="qld-header-toggle-search-button" aria-controls="qld-header-search"
-                        class="qld-header-mobile-button is-search-toggle" aria-expanded="false"
-                        aria-label="Open search">Search</button>
+                    {{> "header-search-button" }}
                     {{/if}}
-
-                    <button id="burgerBtn" class="qld-header-mobile-button is-menu-toggle" data-bs-toggle="collapse"
-                        data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false"
-                        aria-label="Open menu">Menu</button>
                 </div>
             </div>
-
         </div>
     </div>
 
-    <div class="qld-header-main {{#ifCond mainContent.palette "===" "dark"}}dark{{else ifCond
-        mainContent.palette "===" "default" }}default{{else ifCond mainContent.palette "===" "dark-alt"
-        }}dark-alt{{else}}default{{/ifCond}} 
-        ">
+    <div class="bottom-row qld-palette-{{isdefined palette.bottomRow "default"}} py-16">
         
         <div class="container">
-            <div class="row align-items-center">
-                <!-- Logo in Main header -->
-                <div class="col">
-                    {{#ifAny isMasterBrand isSubBrand isCoBrand}}
-                    {{>headerBrand
-                    hasDeliveringForQLDLogo=hasDeliveringForQLDLogo
-                    url=mainContent.url
-                    logo=mainContent.logo
-                    siteTitle=mainContent.siteTitle
-                    subline=mainContent.subline }}
-                    {{/ifAny}}
+              <div class="d-flex justify-content-between">
 
-                    {{#ifAny isEndorsedBrand isStandaloneBrand }}
-                    {{>headerBrand
-                    hasDeliveringForQLDLogo=hasDeliveringForQLDLogo
-                    url=mainContent.url
-                    logo=mainContent.logo
-                    siteTitle=mainContent.siteTitle
-                    secondaryLogo=mainContent.secondaryLogo
-                    subline=mainContent.subline }}
-                    {{/ifAny}}
-                </div>
+                <!-- Bottom Row -->
+                {{#ifAny brand.siteTitle brand.subTitle}}
+                <div class="site-title d-flex align-items-center me-32">
+                  {{#if brand.subTitle}}
+                  <div class="sub-title d-block">
+                      {{brand.subTitle}}
+                  </div>
+                  {{/if}}
 
-                {{#if searchInputData}}
-                <div class="col-lg-4">
-                    <div id="qld-header-search" class="qld-header-site-search is-closed">
-                        {{#>searchInput searchInputData}}
-                        Missing partial: searchInput
-                        {{/searchInput}}
-                    </div>
+                  <div class="main-title d-block">
+                      {{brand.siteTitle}}
+                  </div>
                 </div>
-                {{/if}}
+                <!-- // col -->
+                {{/ifAny}}
+
+                <div class="menuControl">
+                  {{!-- Inline partial for menu button. Define at bottom of this file --}}
+                  {{> "header-menu-button"}}
+                </div>
             </div>
         </div>
     </div>
 </header>
+
+
+{{!-- Mobile menu button, inline partial. Use anywhere in the header --}}
+
+
+
+{{!-- Search menu button, inline partial. Use anywhere in the header --}}
+

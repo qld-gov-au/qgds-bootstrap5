@@ -3,7 +3,7 @@
 
 @mixin repeatedVerticalStyles {
   .nav-header {
-    min-height: var(--qld-header-preheader-height, 4rem);
+    //min-height: var(--qld-header-toprow-height, 4rem);
     display: flex;
     align-items: center;
     color: var(--header-color);
@@ -795,6 +795,7 @@
   @include media-breakpoint-down(lg) {
     width: 100%;
     position: fixed;
+    top: var(--qld-header-toprow-height, 4rem);
     display: none;
     inset-block: 0; // a bulletproof 100vh
     inset-inline-end: calc(var(--navbar-max-width) * -1);
@@ -814,45 +815,50 @@
       color: var(--nav-header-color);
     }
 
-    #burgerCloseBtn {
-      --qld-btn-close-bg: none;
-      --qld-btn-close-opacity: 1;
-      --qld-btn-close-hover-opacity: 1;
-      //Mobile
-      --qld-btn-close-font-size: 0.625rem;
-      --qld-btn-close-width: 1.5rem;
-      --qld-btn-close-height: 1.5rem;
-      @include media-breakpoint-up(md) {
-        //Desktop
-        --qld-btn-close-font-size: 0.875rem;
-        --qld-btn-close-width: 2rem;
-        --qld-btn-close-height: 2rem;
-      }
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: var(--qld-btn-close-font-size);
-      color: var(--nav-header-color);
-      border-inline-start: 1px solid var(--nav-header-border-color);
-      padding-block: 0;
-      background-color: transparent;
-      @include m.make-icon($name: "close", $size: "md", $pseudo: "before") {
-        --#{$prefix}icon-color: var(--nav-header-icon-color);
-        width: var(--qld-btn-close-width);
-        height: var(--qld-btn-close-height);
-        border: 0;
-        margin-left: 0;
-      }
-    }
+    // #burgerCloseBtn {
+    //   --qld-btn-close-bg: none;
+    //   --qld-btn-close-opacity: 1;
+    //   --qld-btn-close-hover-opacity: 1;
+    //   //Mobile
+    //   --qld-btn-close-font-size: 0.625rem;
+    //   --qld-btn-close-width: 1.5rem;
+    //   --qld-btn-close-height: 1.5rem;
+    //   @include media-breakpoint-up(md) {
+    //     //Desktop
+    //     --qld-btn-close-font-size: 0.875rem;
+    //     --qld-btn-close-width: 2rem;
+    //     --qld-btn-close-height: 2rem;
+    //   }
+    //   display: flex;
+    //   flex-direction: column;
+    //   align-items: center;
+    //   justify-content: center;
+    //   font-size: var(--qld-btn-close-font-size);
+    //   color: var(--nav-header-color);
+    //   border-inline-start: 1px solid var(--nav-header-border-color);
+    //   padding-block: 0;
+    //   background-color: transparent;
+    //   @include m.make-icon($name: "close", $size: "md", $pseudo: "before") {
+    //     --#{$prefix}icon-color: var(--nav-header-icon-color);
+    //     width: var(--qld-btn-close-width);
+    //     height: var(--qld-btn-close-height);
+    //     border: 0;
+    //     margin-left: 0;
+    //   }
+    // }
+
     &,
     &.vertical {
       &.close {
         display: none;
       }
+
       .nav-header {
         display: flex;
+        align-items: center;
+        padding-block: 1rem;
       }
+
       &.collapse > .container {
         animation-name: slideToRight;
         animation-duration: var(--animation-time);
@@ -866,6 +872,8 @@
         display: flex;
         right: 0;
         z-index: 10;
+        top: var(--qld-header-toprow-height);
+
         & > .container {
           animation-name: slideFromRight;
           animation-duration: var(--animation-time);
@@ -873,6 +881,7 @@
         }
         #overlay {
           position: fixed;
+          margin-block-start: var(--qld-header-toprow-height);
           inset: 0;
           background: var(--qld-color-default-color-dark-background-alt-shade);
           opacity: 0.9;
@@ -887,6 +896,20 @@
       a.dropdown-item {
         font-size: 1rem;
       }
+    }
+  }
+
+  #burgerCloseBtn {
+    margin-right: var(--qld-container-padding-x);
+
+    @include media-breakpoint-down("md") {
+      height: 3rem;
+      width: 3rem;
+      padding: 0;
+    }
+
+    .qld-icon {
+      --_icon-size: 1.5rem;
     }
   }
 }

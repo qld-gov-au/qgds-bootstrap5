@@ -320,7 +320,7 @@ $project-base-colors: (
   "light-yellow": $qld-light-yellow,
   "button-dark-blue": $qld-button-dark-blue,
   "text-darkest": $qld-text-darkest,
-  "dark-hover": $qld-dark-hover
+  "dark-hover": $qld-dark-hover,
 );
 
 $theme-colors: map-merge($theme-colors, $project-base-colors);

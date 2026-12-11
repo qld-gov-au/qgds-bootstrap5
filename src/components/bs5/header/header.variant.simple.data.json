@@ -1,0 +1,62 @@
+{
+  "id": "site-header",
+  "className": "custom-header",
+  "palette": {
+    "topRow": "bold",
+    "bottomRow": "default"
+  },
+  "brand": {
+    "subTitle": "",
+    "siteTitle": "Natural Resources and Mines, Manufacturing and Regional and Rural Development",
+    "globalLink": {
+      "href": "https://www.qld.gov.au",
+      "label": "Queensland Government",
+      "ariaLabel": "Link to Queensland Government homepage"
+    },
+    "primaryLogo": {
+      "variant": "coa-delivering-for-qld",
+      "src": "",
+      "ariaLabel": "Queensland Government",
+      "href": "https://www.qld.gov.au"
+    },
+    "secondaryLogo": {}
+  },
+  "actions": [
+    {
+      "id": "CTAOne",
+      "type": "link",
+      "label": "Get support",
+      "href": "#",
+      "icon": "phone"
+    },
+    {
+      "id": "resources",
+      "type": "dropdown",
+      "label": "Resources",
+      "items": [
+        {
+          "type": "link",
+          "label": "Guides",
+          "href": "/resources/guides"
+        },
+        {
+          "type": "link",
+          "label": "External resources",
+          "href": "https://example.com/resources",
+          "target": "_blank"
+        }
+      ],
+      "viewMore": {
+        "href": "/resources",
+        "label": "View all resources"
+      }
+    },
+    {
+      "id": "CTATwo",
+      "type": "dropdown",
+      "label": "Tools",
+      "href": "#",
+      "htmlContent": "<div>Additional tools are available.</div>"
+    }
+  ]
+}

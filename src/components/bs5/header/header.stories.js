@@ -14,6 +14,9 @@ import cobrand_variant from "./header.variant.coBrand.data.json";
 import endorsed_variant from "./header.variant.endorsed.data.json";
 import standalone_variant from "./header.variant.standAlone.data.json";
 
+import simple_variant from "./header.variant.simple.data.json";
+import Handlebars from "handlebars";
+
 /**
  * #### Regarding the "Delivering for Queensland" logo.
  *
@@ -127,6 +130,28 @@ export const StandaloneBrand = {
   args: {
     ...standalone_variant,
     searchInputData: searchInputData,
+  },
+  decorators: [
+    (Story) => {
+      return `
+          ${Story()}
+      `;
+    },
+  ],
+};
+
+export const SimpleData = {
+  args: {
+    ...simple_variant,
+    searchInputData: searchInputData,
+  },
+  render: (args) => {
+    let header = Handlebars.compile(`{{> header }}`)(args);
+    let navbar = new Navbar(menu_state).html;
+    return `
+        ${header}
+        ${navbar}
+        `;
   },
   decorators: [
     (Story) => {

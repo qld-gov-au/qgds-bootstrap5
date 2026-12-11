@@ -4,7 +4,12 @@
 @use "../../../css/mixins" as m;
 
 // QGDS specific button variables.
-.btn {
+.btn,
+.qld-palette-default .btn,
+.qld-palette-light .btn,
+.qld-palette-alt .btn,
+.qld-palette-soft .btn,
+.qld-palette-muted .btn {
   --#{$prefix}btn-padding-x: 1.5rem;
   --#{$prefix}btn-padding-y: 0.5rem;
   --#{$prefix}btn-font-family: #{$font-family-sans-serif};
@@ -78,7 +83,11 @@
 }
 
 .dark .btn,
-.dark-alt .btn {
+.dark-alt .btn,
+.qld-palette-dark .btn,
+.qld-palette-dark-alt .btn,
+.qld-palette-bold .btn,
+.qld-palette-deep .btn {
   //Primary button variant (dark mode)
   &-primary {
     --#{$prefix}btn-bg: var(--#{$prefix}dark-action-secondary);
@@ -238,6 +247,13 @@ a.btn,
 
   .btn-label-default {
     display: inline;
+  }
+
+  &.is-compact {
+    min-width: auto;
+    max-width: 120px;
+    min-height: auto;
+    max-height: 3rem;
   }
 
   //Primary button variant

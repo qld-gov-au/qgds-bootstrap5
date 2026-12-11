@@ -10,7 +10,20 @@
 
 {{#unless islink}}
 
-  <button class="btn {{variantClass}} {{#if isprogress}}btn-progress{{/if}}" onclick="{{{onclick}}}" tabindex="0" {{#if isdisabled}}disabled{{/if}} {{#if isprogress}}disabled aria-live="polite"{{/if}} {{#if arialabel}}aria-label="{{arialabel}}"{{/if}} {{#if progressLabel}}data-progress-label="{{progressLabel}}"{{/if}} {{{dataatts}}} >
+  <button 
+    id="{{id}}"
+    class="btn {{variantClass}} {{#if isprogress}}btn-progress{{/if}}" 
+    onclick="{{{onclick}}}" 
+    tabindex="0"
+    {{#if isdisabled}}disabled{{/if}} 
+    {{#if isprogress}}disabled aria-live="polite"{{/if}} 
+    {{#if progressLabel}}data-progress-label="{{progressLabel}}"{{/if}} 
+    {{#if ariaLabel}}aria-label="{{ariaLabel}}"{{/if}}
+    {{#if ariaControls}}aria-controls="{{ariaControls}}"{{/if}}
+    {{#if ariaExpanded}}aria-expanded="{{ariaExpanded}}"{{/if}}
+    {{#if ariaHidden}}aria-hidden="{{ariaHidden}}"{{/if}}
+    {{#if ariaRole}}role="{{ariaRole}}"{{/if}}
+  >
     
     {{#if isprogress}}
       {{~>progressSpinner~}}

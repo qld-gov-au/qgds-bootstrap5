@@ -5,129 +5,142 @@
 
 // Play nice with navbar header.
 :root {
-  --#{$prefix}header-preheader-height: #{f.remify(52px)};
+  --#{$prefix}header-toprow-height: #{f.remify(48px)};
 
   @include media-breakpoint-up(md) {
-    --#{$prefix}header-preheader-height: #{f.remify(72px)};
+    --#{$prefix}header-toprow-height: #{f.remify(72px)};
   }
 
-  @include media-breakpoint-up(lg) {
-    --#{$prefix}header-preheader-height: #{f.remify(36px)};
-  }
+  // @include media-breakpoint-up(lg) {
+  //   --#{$prefix}header-toprow-height: #{f.remify(36px)};
+  // }
 }
 
 .qld-header {
-  font-size: 1rem;
-
-  @include media-breakpoint-up(sm) {
-    font-size: 1.25rem;
-  }
-
-  &-pre-header {
-    @extend %preheader-variables;
-
+  .top-row {
+    height: var(--#{$prefix}header-toprow-height);
     display: flex;
     align-items: center;
-    font-size: 0.875rem; // set here so whitespace doesn't add extra height.
-    box-shadow:
-      0 1px 2px rgba(0, 0, 0, 0.2),
-      0 1px 3px 1px rgba(0, 0, 0, 0.1);
-    position: relative;
-    z-index: 2;
-    height: var(--#{$prefix}header-preheader-height);
+  }
 
-    .qld-header-mobile-controls {
-      display: flex;
-      flex-shrink: 0;
-      position: relative;
-      height: var(--#{$prefix}header-preheader-height);
-      margin-left: auto;
-      margin-right: calc(var(--#{$prefix}container-padding-x) * -1);
+  .header-logo {
+    color: var(--#{$prefix}site-logo-color);
 
-      @include media-breakpoint-up(lg) {
-        display: none;
-      }
-    }
-
-    .qld-header-mobile-button {
-      align-items: center;
-      appearance: none;
-      background-color: var(--#{$prefix}header-mobile-button-bg);
-      border: 0;
-      border-left: 1px solid var(--#{$prefix}border-color);
-      color: var(--#{$prefix}link-color);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: var(--#{$prefix}header-preheader-height);
-      width: var(--#{$prefix}header-preheader-height);
-      font-size: 0.625rem;
-      line-height: 1.25;
-      padding: 0;
-      text-decoration: underline solid transparent 0px;
-      text-underline-offset: 0.3em;
-
-      transition: {
-        property:
-          color, background-color, outline, outline-offset, text-decoration;
-        duration: animation.$duration-fast;
-        timing-function: animation.$timing-function;
-      }
-
-      &:hover {
-        background-color: var(--#{$prefix}header-mobile-button-bg-hover);
-        text-decoration: underline solid currentColor 0.5px;
-        --#{$prefix}icon-color: var(--#{$prefix}action-icon-hover-color);
-      }
-
-      @include mixins.focusable($offsetOutline: -3px);
-
-      &:before {
-        content: "";
-        margin-bottom: 0.25rem;
-        @include mixins.make-icon();
-      }
-
-      &.is-search-toggle {
-        &,
-        &.is-closed {
-          &::before {
-            @include mixins.make-icon($name: "search", $include-base: false);
-          }
-        }
-        &.is-open::before {
-          @include mixins.make-icon($name: "close", $include-base: false);
-        }
-      }
-
-      &.is-menu-toggle::before {
-        @include mixins.make-icon($name: "menu", $include-base: false);
-      }
+    > svg {
+      display: block;
+      width: auto;
+      height: 28px;
 
       @include media-breakpoint-up(md) {
-        font-size: 0.875rem;
-        line-height: 1.14;
-        --icon-size: 2rem;
-      }
-
-      @include media-breakpoint-up(lg) {
-        display: none;
+        height: 40px;
       }
     }
+  }
 
-    .qld-header-link + .dropdown {
-      margin-left: 0.5rem;
-    }
+  // rescope to top-row
+  &-pre-header {
+    position: relative;
+
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.2),
+      0 1px 3px 1px rgba(0, 0, 0, 0.1); // VALIDATE
+
+    // EACH BUTTON?
+    // .qld-header-mobile-button {
+    //   align-items: center; // VALIDATE
+    //   appearance: none; // VALIDATE
+    //   background-color: var(
+    //     --#{$prefix}header-mobile-button-bg
+    //   ); // VALIDATE - inherit from row 1 background
+    //   border: 0; // VALIDATE - use none if overriding
+    //   border-left: 1px solid var(--#{$prefix}border-color);
+    //   color: var(--#{$prefix}link-color);
+    //   cursor: pointer; // VALIDATE - buttons use pointer by default
+    //   display: flex;
+    //   flex-direction: column;
+    //   justify-content: center;
+    //   height: var(--#{$prefix}header-preheader-height);
+    //   width: var(
+    //     --#{$prefix}header-preheader-height
+    //   ); // VALIDATE - set a width variable, don't use re-use height here
+    //   font-size: 0.625rem; // VALIDATE - small icon text size
+    //   line-height: 1.25; // VALIDATE
+    //   padding: 0; // VALIDATE - is this overriding something?
+    //   text-decoration: underline solid transparent 0px;
+    //   text-underline-offset: 0.3em;
+
+    //   transition: {
+    //     property:
+    //       color, background-color, outline, outline-offset, text-decoration;
+    //     duration: animation.$duration-fast;
+    //     timing-function: animation.$timing-function;
+    //   }
+
+    //   @include media-breakpoint-up(md) {
+    //     font-size: 0.875rem; // VALIDATE - these values seem abritrary
+    //     line-height: 1.14; // VALIDATE - these values seem abritrary
+    //     --icon-size: 2rem;
+    //   }
+
+    //   @include media-breakpoint-up(lg) {
+    //     display: none;
+    //   }
+
+    //   &:hover {
+    //     background-color: var(--#{$prefix}header-mobile-button-bg-hover);
+    //     text-decoration: underline solid currentColor 0.5px;
+    //     --#{$prefix}icon-color: var(--#{$prefix}action-icon-hover-color);
+    // //   }
+
+    //   @include mixins.focusable($offsetOutline: -3px);
+
+    //   &:before {
+    //     content: "";
+    //     margin-bottom: 0.25rem;
+    //     @include mixins.make-icon();
+    //   }
+
+    //   &.is-search-toggle {
+    //     display: inline-block;
+
+    //     &,
+    //     &.is-closed {
+    //       &::before {
+    //         @include mixins.make-icon($name: "search", $include-base: false);
+    //       }
+    //     }
+    //     &.is-open::before {
+    //       @include mixins.make-icon($name: "close", $include-base: false);
+    //     }
+    //   }
+
+    //   &.is-menu-toggle {
+    //     @include media-breakpoint-up(lg) {
+    //       display: none;
+    //     }
+    //   }
+
+    //   &.is-menu-toggle::before {
+    //     @include mixins.make-icon($name: "menu", $include-base: false);
+    //   }
+    // }
+
+    // .qld-header-link + .dropdown {
+    //   margin-left: 0.5rem;
+    // }
   }
 
   &-link {
     @include mixins.make-link();
-    font-size: 0.875rem;
-    line-height: 1;
+    font-size: 14px;
+    line-height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     &,
     &:visited {
+      color: var(--#{$prefix}header-link-color);
       text-decoration: underline solid transparent 0px;
 
       &:hover {
@@ -148,60 +161,67 @@
     }
   }
 
-  &-link-icon {
-    margin-right: 0.5rem;
-  }
-
-  &-logo {
-    display: block;
-    width: auto;
-    transition: {
-      property: filter, color, outline, outline-offset;
-      duration: animation.$duration-fast;
-      timing-function: animation.$timing-function;
-    }
-    color: var(--#{$prefix}header-logo-color);
-
-    a:hover & {
-      color: var(--#{$prefix}header-logo-color-hover);
-    }
-
-    .is-sub-brand & {
-      --#{$prefix}header-logo-color: var(--#{$prefix}site-title-color);
-      --#{$prefix}header-logo-color-hover: var(--#{$prefix}site-title-color);
-    }
-
-    .qld-header-pre-header & {
-      height: 1.75rem;
-      width: 100%;
-
-      @include media-breakpoint-up(md) {
-        height: 2.5rem;
-      }
-
-      @include media-breakpoint-up(lg) {
-        display: none;
-      }
-    }
-
-    // delivering for qld custom colors.
-    &.is-delivering-for-qld {
-      --#{$prefix}header-logo-color: var(--#{$prefix}site-title-color);
-      --#{$prefix}header-logo-color-hover: var(--#{$prefix}site-title-color);
+  @include media-breakpoint-up(md) {
+    &-link-icon {
+      margin-right: 0.5rem;
     }
   }
+
+  // &-logo {
+  //   display: block;
+  //   width: auto;
+  //   transition: {
+  //     property: filter, color, outline, outline-offset;
+  //     duration: animation.$duration-fast;
+  //     timing-function: animation.$timing-function;
+  //   }
+  //   color: var(--#{$prefix}header-logo-color);
+
+  //   a:hover & {
+  //     color: var(--#{$prefix}header-logo-color-hover);
+  //   }
+
+  //   // Redundant
+  //   .is-sub-brand & {
+  //     --#{$prefix}header-logo-color: var(--#{$prefix}site-title-color);
+  //     --#{$prefix}header-logo-color-hover: var(--#{$prefix}site-title-color);
+  //   }
+
+  //   // This class is already spec'd above. Rescope to top-row and consolidate?
+  //   .qld-header-pre-header & {
+  //     height: 1.75rem;
+  //     width: 100%;
+
+  //     @include media-breakpoint-up(md) {
+  //       height: 2.5rem;
+  //     }
+
+  //     @include media-breakpoint-up(lg) {
+  //       //display: none;
+  //     }
+  //   }
+
+  // .qld-header-pre-header .qld-header-logo {
+  // }
+
+  // VALIDATE - redundant
+  // delivering for qld custom colors.
+  // &.is-delivering-for-qld {
+  //   --#{$prefix}header-logo-color: var(--#{$prefix}site-title-color);
+  //   --#{$prefix}header-logo-color-hover: var(--#{$prefix}site-title-color);
+  // }
 
   .dropdown {
-    line-height: 1.5;
-    display: flex;
+    // line-height: 1.5;
+    // display: flex;
   }
 
   .dropdown-toggle {
-    padding-inline: 0.5rem;
+    // padding-inline: 0.5rem;
     display: flex;
     align-items: center;
-    height: var(--#{$prefix}header-preheader-height);
-    background-color: var(--dropdown-bg);
+    //height: var(--#{$prefix}header-toprow-height);
+    //background-color: //var(--dropdown-bg);
 
     &:focus {
       outline-offset: -2px;
@@ -233,13 +253,13 @@
     padding: 1rem 1.75rem 1rem;
     border-radius: 0 0 0.75rem 0.75rem;
     border: 0;
-    background-color: var(--dropdown-menu-bg);
+    //background-color: var(--dropdown-menu-bg);
     box-shadow:
       0 1px 2px rgba(0, 0, 0, 0.2),
       0 1px 3px 1px rgba(0, 0, 0, 0.1);
     transform: translate(
       0px,
-      var(--#{$prefix}header-preheader-height)
+      calc(var(--#{$prefix}header-toprow-height) / 2 + 10px)
     ) !important;
 
     hr {
@@ -266,10 +286,11 @@
   }
 
   .dropdown-item {
+    font-size: 0.875rem;
     position: relative;
     border-bottom: solid 1px var(--#{$prefix}border-color);
     padding: 1rem 1.75rem 1rem 0;
-    line-height: 1.5;
+    line-height: 1.25;
     white-space: normal; // allow text to wrap
     --_icon-translateX: 0rem;
 
@@ -307,6 +328,7 @@
     width: 1rem;
   }
 
+  // Rescope to bottom-row
   &-main {
     @extend %header-main-variables;
     position: relative;
@@ -317,123 +339,142 @@
     }
   }
 
-  &-brand {
-    font-variant-numeric: lining-nums;
-    text-decoration: none;
+  .site-title {
+    font-size: 1.25rem; //20
+    line-height: 1.2; //24
+    font-weight: 700; // var(--qld-font-weight-bold);
+    font-family: $font-family-sitename;
+    color: var(--#{$prefix}site-title-color);
 
-    @include media-breakpoint-up(lg) {
-      padding-block: 2rem;
-    }
-
-    &:not(:has(.qld-header-secondary-content)) {
-      @include media-breakpoint-down(lg) {
-        // prevent tabbing into empty link on smaller screens.
-        display: none;
-      }
+    // SUBTITLE NEEDS DESIGN SPEC
+    .sub-title {
+      font-weight: 400;
+      // Carried over from previous build
+      color: var(--#{$prefix}header-subline-color);
+      font-size: 0.875rem;
+      line-height: 1.14;
+      max-width: 80ch;
     }
   }
+
+  // &-brand {
+  //   font-variant-numeric: lining-nums;
+  //   text-decoration: none;
+
+  //   @include media-breakpoint-up(lg) {
+  //     padding-block: 2rem;
+  //   }
+
+  //   &:not(:has(.qld-header-secondary-content)) {
+  //     @include media-breakpoint-down(lg) {
+  //       // prevent tabbing into empty link on smaller screens.
+  //       display: none;
+  //     }
+  //   }
+  // }
+
+  // VALIDATE. Consolidate brand-image with site-logo rules.
 
   // qld-header-brand-image controls sizing and layout specific to the Brand lock up image.
   // See qld-header-logo for color and behaviour of the logo itself.
-  &-brand-image {
-    display: none;
+  // &-brand-image {
+  //   display: none;
 
-    @include media-breakpoint-up(lg) {
-      display: block;
-    }
+  //   @include media-breakpoint-up(lg) {
+  //     display: block;
+  //   }
 
-    img {
-      margin: auto 0;
-      display: block;
-    }
+  //   img {
+  //     margin: auto 0;
+  //     display: block;
+  //   }
 
-    svg {
-      vertical-align: text-bottom;
-      pointer-events: none;
-    }
-  }
+  //   svg {
+  //     vertical-align: text-bottom;
+  //     pointer-events: none;
+  //   }
+  // }
 
-  &-secondary-content {
-    display: inline-block;
-    flex-wrap: wrap;
-    align-items: baseline;
-    text-wrap: balance;
-    padding-block: 1rem;
+  // &-secondary-content {
+  //   display: inline-block;
+  //   flex-wrap: wrap;
+  //   align-items: baseline;
+  //   text-wrap: balance;
+  //   padding-block: 1rem;
 
-    @include media-breakpoint-up(md) {
-      padding-block: 1.5rem;
-    }
+  //   @include media-breakpoint-up(md) {
+  //     padding-block: 1.5rem;
+  //   }
 
-    @include media-breakpoint-up(lg) {
-      display: flex;
-      padding-block: 0;
-      flex-direction: column;
-      flex-wrap: nowrap;
-      justify-content: center;
-      border-left: 2px solid var(--#{$prefix}header-brand-divider-color);
-      margin-left: 1.5rem;
-      padding-left: 1.5rem;
-    }
-  }
+  //   @include media-breakpoint-up(lg) {
+  //     display: flex;
+  //     padding-block: 0;
+  //     flex-direction: column;
+  //     flex-wrap: nowrap;
+  //     justify-content: center;
+  //     border-left: 2px solid var(--#{$prefix}header-brand-divider-color);
+  //     margin-left: 1.5rem;
+  //     padding-left: 1.5rem;
+  //   }
+  // }
 
-  &-secondary-image {
-    height: 2.5rem;
+  // &-secondary-image {
+  //   height: 2.5rem;
 
-    @include media-breakpoint-up(md) {
-      height: 3.5rem;
-    }
-  }
+  //   @include media-breakpoint-up(md) {
+  //     height: 3.5rem;
+  //   }
+  // }
 
-  &-site-title {
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.25;
-    // margin: 0 1ch 0 0;
-    padding: 0;
-    font-family: $font-family-sitename;
-    color: var(--#{$prefix}site-title-color);
-    text-decoration: underline solid 0px transparent;
-    transition-property: text-decoration, color;
-    transition-duration: animation.$duration-fast;
-    transition-timing-function: animation.$timing-function;
+  // &-site-title {
+  //   font-size: 1rem;
+  //   font-weight: 700;
+  //   line-height: 1.25;
+  //   padding: 0;
+  //   font-family: $font-family-sitename;
+  //   color: var(--#{$prefix}site-title-color);
+  //   text-decoration: underline solid 0px transparent;
+  //   transition-property: text-decoration, color;
+  //   transition-duration: animation.$duration-fast;
+  //   transition-timing-function: animation.$timing-function;
 
-    a:hover & {
-      color: var(--#{$prefix}site-title-color);
-      text-decoration-thickness: var(
-        --#{$prefix}link-underline-thickness-hover
-      );
-      text-decoration-color: currentColor !important;
-    }
+  //   a:hover & {
+  //     color: var(--#{$prefix}site-title-color);
+  //     text-decoration-thickness: var(
+  //       --#{$prefix}link-underline-thickness-hover
+  //     );
+  //     text-decoration-color: currentColor !important;
+  //   }
 
-    @include media-breakpoint-up(md) {
-      font-size: 1.25rem;
-      line-height: 1.2;
-    }
-  }
+  //   @include media-breakpoint-up(md) {
+  //     font-size: 1.25rem;
+  //     line-height: 1.2;
+  //   }
+  // }
 
-  &-subline {
-    color: var(--#{$prefix}header-subline-color);
-    font-size: 0.875rem;
-    line-height: 1.14;
-    max-width: 80ch;
-    text-decoration: underline solid 0px transparent;
-    transition-property: text-decoration, color;
-    transition-duration: animation.$duration-fast;
-    transition-timing-function: animation.$timing-function;
+  // &-subline {
+  //   color: var(--#{$prefix}header-subline-color);
+  //   font-size: 0.875rem;
+  //   line-height: 1.14;
+  //   max-width: 80ch;
+  //   text-decoration: underline solid 0px transparent;
+  //   transition-property: text-decoration, color;
+  //   transition-duration: animation.$duration-fast;
+  //   transition-timing-function: animation.$timing-function;
 
-    a:hover & {
-      color: var(--#{$prefix}header-subline-color);
-      text-decoration-thickness: var(
-        --#{$prefix}link-underline-thickness-hover
-      );
-      text-decoration-color: currentColor !important;
-    }
+  //   a:hover & {
+  //     color: var(--#{$prefix}header-subline-color);
+  //     text-decoration-thickness: var(
+  //       --#{$prefix}link-underline-thickness-hover
+  //     );
+  //     text-decoration-color: currentColor !important;
+  //   }
 
-    @include media-breakpoint-up(md) {
-      font-size: 1rem;
-      line-height: 1.25;
-    }
-  }
+  //   @include media-breakpoint-up(md) {
+  //     font-size: 1rem;
+  //     line-height: 1.25;
+  //   }
+  // }
 
   &-site-search {
     display: none;
@@ -453,6 +494,42 @@
       position: relative; // relative not static to keep z-index active.
       padding: 0;
       background-color: transparent;
+    }
+  }
+
+  @include media-breakpoint-only(sm) {
+    .qld-header-link {
+      width: 2rem;
+      height: 2rem;
+
+      .qld-icon {
+        --_icon-size: 1.4rem;
+      }
+    }
+
+    #searchBtn {
+      border: none;
+      height: 2rem;
+      width: 2rem;
+      padding: 0;
+
+      .btn-label-default {
+        display: none;
+      }
+
+      .qld-icon {
+        --_icon-size: 1.4rem;
+      }
+    }
+
+    #burgerBtn {
+      height: 3rem;
+      width: 3rem;
+      padding: 0;
+
+      .qld-icon {
+        --_icon-size: 1.5rem;
+      }
     }
   }
 }
