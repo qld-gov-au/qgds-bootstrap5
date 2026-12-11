@@ -514,6 +514,33 @@
       display: none !important;
     }
   }
+
+  @include media-breakpoint-only(sm) {
+    #searchBtn {
+      border: none;
+      height: 2rem;
+      width: 2rem;
+      padding: 0;
+
+      .btn-label-default {
+        display: none;
+      }
+
+      .qld-icon {
+        --_icon-size: 1.4rem;
+      }
+    }
+
+    #burgerBtn {
+      height: 3rem;
+      width: 3rem;
+      padding: 0;
+
+      .qld-icon {
+        --_icon-size: 1.5rem;
+      }
+    }
+  }
 }
 
 // Keep the header above the quick exit component (z-index 9).
@@ -544,38 +571,13 @@ body:has(.qld-header-site-search.is-open) {
     overflow: unset;
   }
 
-  @include media-breakpoint-only(sm) {
+  @include media-breakpoint-down(md) {
     .qld-header-link {
       width: 2rem;
       height: 2rem;
 
       .qld-icon {
         --_icon-size: 1.4rem;
-      }
-    }
-
-    #searchBtn {
-      border: none;
-      height: 2rem;
-      width: 2rem;
-      padding: 0;
-
-      .btn-label-default {
-        display: none;
-      }
-
-      .qld-icon {
-        --_icon-size: 1.4rem;
-      }
-    }
-
-    #burgerBtn {
-      height: 3rem;
-      width: 3rem;
-      padding: 0;
-
-      .qld-icon {
-        --_icon-size: 1.5rem;
       }
     }
   }
