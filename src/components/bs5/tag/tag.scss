@@ -99,7 +99,7 @@ $_icon-status-cancel: url('data:image/svg+xml,<svg width="32" height="32" viewBo
   .tag-item {
     --_padding-y: 0;
     --_padding-x: 0.5rem;
-    --_height: 1.5rem;
+    --_height: 1.5rem; // 24px is Minimum Target Size (WCAG 2.2 AA)
     --_border-width: 1px;
     --_icon-size: 1rem;
     --qld-focus-color: #{$qld-light-focus}; // because we use component-scoped context (.tag-dark) not global .dark, need to set focus color here.
@@ -107,13 +107,13 @@ $_icon-status-cancel: url('data:image/svg+xml,<svg width="32" height="32" viewBo
     display: inline-flex;
     align-items: center;
     color: var(--#{$prefix}light-text-lighter);
-    // margin: 0 1rem 1rem 0;
     padding: var(--_padding-y) var(--_padding-x);
     list-style-type: none;
     border: var(--_border-width) solid var(--#{$prefix}neutral-lighter);
     border-radius: 1rem;
     font-size: 0.875rem;
-    line-height: 1.4;
+    line-height: 1.5;
+    min-height: var(--_height);
 
     &.tag-large {
       --_padding-y: 0.5rem;
@@ -129,6 +129,12 @@ $_icon-status-cancel: url('data:image/svg+xml,<svg width="32" height="32" viewBo
       border-color: var(--#{$prefix}light-link);
 
       a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--_height);
+        margin-block: calc(
+          var(--_border-width) * -1
+        ); // offset parent tag's border so tag height is unchanged
         text-decoration: none;
 
         &:focus {
