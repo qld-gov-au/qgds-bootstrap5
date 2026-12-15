@@ -1,11 +1,19 @@
 @use "../css/mixins";
 
-// iOS text scaling - allows text to respect the "Text Size" setting on user's iOS device.
-// https://adrianroselli.com/2026/02/honoring-mobile-os-text-size.html
-// font-size: 100%; is not needed here since the dynamic font size already applied with the shorthand font -apple-system-body.
-html {
-  font: -apple-system-body;
-  font-family: $font-family-sans-serif;
+/**
+ * iOS/iPadOS text scaling - allows text to respect the "Text Size" setting on user's iOS device.
+
+ * Ref: https://adrianroselli.com/2026/02/honoring-mobile-os-text-size.html
+ * Applied on html, so rem-based sizes can scale correctly (ie: nav, headings, modals).
+ *
+ * Related Webkit bug on desktop Safari: https://bugs.webkit.org/show_bug.cgi?id=260880
+ * (-webkit-touch-callout: default) only matches iOS/iPadOS Safari (touch devices), so desktop Safari is excluded.
+ */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: default) {
+  html {
+    font: -apple-system-body;
+    font-family: $font-family-sans-serif;
+  }
 }
 
 body {
