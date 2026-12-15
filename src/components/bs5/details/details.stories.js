@@ -7,6 +7,7 @@
 import { Details } from "./Details.js";
 import defaultdata from "./details.data.json";
 import metadata from "./metadata.json";
+import { expect } from "storybook/test";
 
 export default {
   tags: ["autodocs"],
@@ -30,7 +31,8 @@ export default {
     size: {
       control: { type: "select" },
       options: ["sm", "md", "lg", "xl"],
-      description: "Size of the details component (sm=44px, md=48px, lg=52px, xl=56px)",
+      description:
+        "Size of the details component (sm=44px, md=48px, lg=52px, xl=56px)",
       defaultValue: "md",
     },
   },
@@ -55,6 +57,34 @@ export const Open = {
 };
 
 /**
+ * Focus and activation interaction for the native details disclosure.
+ */
+export const DisclosureInteraction = {
+  tags: ["!autodocs"],
+  args: {
+    ...defaultdata,
+    open: false,
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const details = canvasElement.querySelector("details.qld-details");
+    const summary = canvasElement.querySelector("summary.qld-details-summary");
+
+    expect(details).not.toBeNull();
+    expect(summary).not.toBeNull();
+    expect(details.open).toBe(false);
+
+    await userEvent.tab();
+    expect(canvasElement.ownerDocument.activeElement).toBe(summary);
+
+    await userEvent.click(summary);
+    expect(details.open).toBe(true); //Details to be open
+
+    await userEvent.click(summary);
+    expect(details.open).toBe(false); //Details to be closed
+  },
+};
+
+/**
  * Details in 'Light' colour theme.
  */
 export const Light = {
@@ -71,9 +101,7 @@ export const Light = {
 export const Alternative = {
   args: { ...defaultdata },
   globals: { backgrounds: { value: "alt" } },
-  decorators: [
-    (Story) => `<div class="container-fluid alt">${Story()}</div>`,
-  ],
+  decorators: [(Story) => `<div class="container-fluid alt">${Story()}</div>`],
 };
 
 /**
@@ -82,9 +110,7 @@ export const Alternative = {
 export const Dark = {
   args: { ...defaultdata },
   globals: { backgrounds: { value: "dark" } },
-  decorators: [
-    (Story) => `<div class="container-fluid dark">${Story()}</div>`,
-  ],
+  decorators: [(Story) => `<div class="container-fluid dark">${Story()}</div>`],
 };
 
 /**

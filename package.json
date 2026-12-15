@@ -12,7 +12,7 @@
   },
   "scripts": {
     "prepare": "husky && npm run build",
-    "ci:all": "npm ci && npm run lint && npm run test:run && npm run test:integration && npm run build && npm run build-storybook",
+    "ci:all": "npm ci && npm run lint && npm run build && npm run test:run && npm run test:integration && npm run build-storybook",
     "start": "npm run build",
     "lint": "eslint --fix --ext .js,.json --ignore-pattern 'docs/*' --ignore-pattern 'dist/*' --ignore-pattern 'storybook-static/*' --ignore-pattern 'src/js/handlebars.partials.js' .",
     "build": "node esbuild.js",
