@@ -210,6 +210,11 @@ $expander-icon-color: $qld-light-link;
 
   .breadcrumb-item {
     max-width: unset;
+
+    &:first-child {
+      flex-shrink: 1;
+    }
+
     &:nth-last-child(2) {
       display: flex;
       flex-direction: row-reverse;
