@@ -2,6 +2,10 @@ import { createFocusTrap } from "../../../js/utils.js";
 import { breakpoints } from "../../../js/constants.js";
 
 const getIsMobile = () => window.innerWidth < breakpoints.lg;
+const isDrawerMenu = () =>
+  document
+    .getElementsByClassName("qld-header")?.[0]
+    ?.classList.contains("is-drawer-menu");
 
 export function initializeNavbar() {
   const navbar = document.getElementById("main-nav");

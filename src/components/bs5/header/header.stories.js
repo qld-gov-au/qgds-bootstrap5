@@ -18,16 +18,39 @@ import simple_variant from "./header.variant.simple.data.json";
 import Handlebars from "handlebars";
 
 /**
- * #### Regarding the "Delivering for Queensland" logo.
+ * The QGDS Header renders a top row with a linked primary logo, optional action
+ * links, and optional search and menu controls. The bottom row contains the
+ * site title and subtitle when supplied.
  *
- * The `hasDeliveringForQLDLogo` option should always be set to `true` for all brand configurations.
- * This overrides the standard Coat Of Arms logo, and will always be displayed in the preheader region on mobile and table screens regardless of brand configuration.
+ * Pass a configuration object to `new Header(data)` or to the `header`
+ * Handlebars partial. The default story also renders a separate Navbar; a
+ * `menuType` of `"drawer"` adds a button targeting that navbar's `#main-nav`.
+ * Supplying `searchInputData` adds a search button targeting `#qld-header-search`;
+ * the search component must be rendered separately.
  *
- * The "Delivering for QLD" logo is also displayed on desktop screens in the main content region except under these conditions:
- * - When `mainContent.siteTitle` has a value, the displayed logo will default to a standard COA stacked logo for space reasons.
- * - When `mainContent.logo.src` has a value, will display the chosen custom logo.
+ * @property {string} [classes] - Additional classes on the header element.
+ * @property {object} [palette] - Palette names used in `qld-palette-*` classes.
+ * @property {string} [palette.topRow=bold] - Top-row palette.
+ * @property {string} [palette.bottomRow=default] - Bottom-row palette.
+ * @property {object} [brand] - Logo and title configuration.
+ * @property {string} [brand.siteTitle] - Main title shown in the bottom row.
+ * @property {string} [brand.subTitle] - Subtitle shown before the site title.
+ * @property {object} [brand.primaryLogo] - Linked logo shown in the top row.
+ * @property {string} [brand.primaryLogo.href=https://qld.gov.au] - Logo link URL.
+ * @property {string} [brand.primaryLogo.src] - Image URL; when omitted, an SVG logo is rendered.
+ * @property {string} [brand.primaryLogo.variant] - SVG variant: `coa-landscape`,
+ *   `coa-landscape-2lines`, or `coa-delivering-for-qld`. Defaults to `coa-landscape`.
+ * @property {string} [brand.primaryLogo.ariaLabel] - Image alt text or SVG accessible label.
+ * @property {object[]} [actions] - Top-row actions of type `link` or `dropdown`.
+ *   Links use `label`, `href`, and an optional icon name. Dropdowns use `id`,
+ *   `label`, and either `items` (`label`, `url`, and optional `target`) or
+ *   `htmlContent`; `viewMore` can provide an additional `label`, `href`, and
+ *   optional `target`. Dropdown labels and `htmlContent` are rendered as HTML.
+ * @property {string} [menuType] - `drawer` | `megamenu`. A drawer menu type will render the menu button on all viewports.
+ * @property {object} [searchInputData] - When present, renders the search control and overlay.
  *
  */
+
 export default {
   tags: ["autodocs"],
   title: "2. Layout/Header",
@@ -140,7 +163,7 @@ export const StandaloneBrand = {
   ],
 };
 
-export const SimpleData = {
+export const NewHeader = {
   args: {
     ...simple_variant,
     searchInputData: searchInputData,

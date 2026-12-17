@@ -263,6 +263,7 @@
     }
   }
 }
+
 @keyframes slideFromRight {
   0% {
     transform: translateX(100%);
@@ -271,6 +272,7 @@
     transform: translateX(0);
   }
 }
+
 @keyframes slideToRight {
   0% {
     transform: translateX(0);
@@ -279,6 +281,7 @@
     transform: translateX(100%);
   }
 }
+
 .navbar {
   --vert-background-color: var(--#{$prefix}dark-background);
   --background-color: var(--#{$prefix}default-background-shade);
@@ -340,8 +343,8 @@
     --action-icon-color: var(--#{$prefix}brand-accent);
     --action-icon-color_active: var(--text-color);
   }
-  /* Mobile < 992 */
-  @include media-breakpoint-down(lg) {
+
+  @mixin navbar-drawer-vars {
     --mobile-only-display: block;
     --visibility-display: visible;
     --nav-header-border-color: var(--#{$prefix}dark-border);
@@ -492,6 +495,7 @@
       }
     }
   }
+
   background-color: var(--background-color);
   border-block-end: var(--horizontal-bar-border-width) solid
     var(--link-border-color);
@@ -791,12 +795,18 @@
       display: none;
     }
   }
-  /* Mobile < 992 */
-  @include media-breakpoint-down(lg) {
+
+  // Hide the navbar when the header is in drawer menu mode and the navbar is not shown or collapsing.
+  body:has(.qld-header.is-drawer-menu) &:not(.show):not(.collapsing) {
+    display: none;
+  }
+
+  /* Menu in sidebar "drawer" (mobile/tablet and sometimes desktop experience) */
+  @mixin navbar-drawer {
     width: 100%;
     position: fixed;
     top: var(--qld-header-toprow-height, 4rem);
-    display: none;
+
     inset-block: 0; // a bulletproof 100vh
     inset-inline-end: calc(var(--navbar-max-width) * -1);
     align-items: start;
@@ -815,37 +825,9 @@
       color: var(--nav-header-color);
     }
 
-    // #burgerCloseBtn {
-    //   --qld-btn-close-bg: none;
-    //   --qld-btn-close-opacity: 1;
-    //   --qld-btn-close-hover-opacity: 1;
-    //   //Mobile
-    //   --qld-btn-close-font-size: 0.625rem;
-    //   --qld-btn-close-width: 1.5rem;
-    //   --qld-btn-close-height: 1.5rem;
-    //   @include media-breakpoint-up(md) {
-    //     //Desktop
-    //     --qld-btn-close-font-size: 0.875rem;
-    //     --qld-btn-close-width: 2rem;
-    //     --qld-btn-close-height: 2rem;
-    //   }
-    //   display: flex;
-    //   flex-direction: column;
-    //   align-items: center;
-    //   justify-content: center;
-    //   font-size: var(--qld-btn-close-font-size);
-    //   color: var(--nav-header-color);
-    //   border-inline-start: 1px solid var(--nav-header-border-color);
-    //   padding-block: 0;
-    //   background-color: transparent;
-    //   @include m.make-icon($name: "close", $size: "md", $pseudo: "before") {
-    //     --#{$prefix}icon-color: var(--nav-header-icon-color);
-    //     width: var(--qld-btn-close-width);
-    //     height: var(--qld-btn-close-height);
-    //     border: 0;
-    //     margin-left: 0;
-    //   }
-    // }
+    body:not(:has(.qld-header.is-drawer-menu)) &:not(.show):not(.collapsing) {
+      display: none;
+    }
 
     &,
     &.vertical {
@@ -856,7 +838,7 @@
       .nav-header {
         display: flex;
         align-items: center;
-        padding-block: 1rem;
+        min-height: var(--qld-header-toprow-height);
       }
 
       &.collapse > .container {
@@ -872,7 +854,8 @@
         display: flex;
         right: 0;
         z-index: 11;
-        top: var(--qld-header-toprow-height);
+        top: 0;
+        // top: var(--qld-header-toprow-height); Use if option if menu button sit in bottom row. It's start position will be below the top row.
 
         & > .container {
           animation-name: slideFromRight;
@@ -881,7 +864,7 @@
         }
         #overlay {
           position: fixed;
-          margin-block-start: var(--qld-header-toprow-height);
+          // margin-block-start: var(--qld-header-toprow-height);
           inset: 0;
           background: var(--qld-color-default-color-dark-background-alt-shade);
           opacity: 0.9;
@@ -896,6 +879,18 @@
       a.dropdown-item {
         font-size: 1rem;
       }
+    }
+  }
+
+  @include media-breakpoint-down(lg) {
+    @include navbar-drawer-vars;
+    @include navbar-drawer;
+  }
+
+  @include media-breakpoint-up(lg) {
+    &.is-drawer {
+      @include navbar-drawer-vars;
+      @include navbar-drawer;
     }
   }
 
